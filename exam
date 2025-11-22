@@ -1,0 +1,196 @@
+
+user_need = []
+people = []
+cart = []
+while True:
+    print("press 1 to add product")
+    print("press 2 to remove product")
+    print("press 3 to edit product")
+    print("press 4 to show all the products")
+    print("press 5 to add person")
+    print("press 6 to remove person")
+    print("press 7 to edit person")
+    print("press 8 to show all the people")
+    print("press 9 to shop")
+    print("press 10 to Exit")
+
+    product_price = 0
+    product_count = 0
+    person_aGe = 0
+    national_Code = 0
+    product_list = []
+    user_function = input("what you want to do?")
+
+    choice = user_function
+    match choice:
+
+        #add product
+        case "1":
+            product_code = input("Enter product code: ")
+
+            if any (product_code == user_need[0] for user_ne in user_need):
+                print("you have entered the same name")
+            else:
+                product_name = input("Enter product name: ")
+                product_mod = input("Enter product model: ")
+                product_co = int(input("Enter product count: "))
+                if product_co > 0 :
+                    product_co += product_count
+                else:
+                   break
+                product_prc = int(input("Enter product price: "))
+
+                if product_prc > 0 :
+                    product_prc += product_price
+                    user_need.append(["product code is :" ,product_code,"product name is :" , product_name,"model of the product is :" , product_mod,"the price is :" , product_price,"the amount is :" , product_count])
+                    break
+                else:
+                    print("not a right price")
+                    break
+            #remove product
+        case "2":
+            if user_need:
+                for user_ned in user_need:
+                    print("products:" ,user_ned[1] , "its code :" , user_ned[0])
+                else:
+                    print("no products yet")
+            user_choice = input("enter the product code you want to edit: ")
+            for n in user_need:
+                if user_choice == n[1]:
+                     user_need.remove(user_choice)
+            print( "the product removed")
+
+        #edit product
+        case "3":
+            if user_need:
+                for user_ned in user_need:
+                    print("products:" ,user_need[1] , "its code :" , user_need[0])
+                else:
+                    print("no products yet")
+                user_choice = input("enter the product code you want to edit: ")
+                if user_choice in user_need:
+                    new_code = input("Enter new product code: ")
+                    new_name = input("Enter new product name: ")
+                    new_mod = input("Enter new product model: ")
+                    new_price = int(input("Enter new product price: "))
+                    if new_price > 0 :
+                        new_price += product_price
+                    else:
+                       break
+                    new_count = int(input("Enter new product count: "))
+                    if new_count > 0 :
+                        new_count += product_count
+                    else:
+                       break
+
+        #show all
+        case "4":
+            if user_need:
+                for user_ned in user_need:
+                    print("products:" ,user_need[1] , "its code :" , user_need[0])
+            else:
+                print("no products yet")
+        #add person
+        case "5":
+            person_code = input("enter the person code you want to add(checking): ")
+            if any (person_code == people[0] for person in people):
+                print("you have entered the same person code")
+                break
+            else:
+                person_code = input("enter the person code you want to add: ")
+                person_name = input("enter the person name: ")
+                national_code = input("enter the person national code: ")
+                if any(national_code == people[2] for person in people):
+                    print("you have entered the same person code")
+                    break
+                else:
+                    person_age = int(input("enter the product model: "))
+                    if person_age >= 18 :
+                         person_age = person_aGe
+                    else:
+                        print("you are too young")
+        # remove person
+        case "6":
+            if people:
+                for person in people:
+                    print("their names:" ,person[1] , "their codes :" , person[0])
+                    break
+            else:
+                print("no person yet")
+            user_choice = input("enter the person name you want to remove: ")
+            if user_choice in people:
+                people.remove(user_choice)
+                print( "the person removed")
+        # edit person
+        case "7":
+            if people:
+                for person in people:
+                    print("person:", person[1], "its code :", person[0])
+                else:
+                    print("no person yet")
+                user_choice = input("enter the person code you want to edit: ")
+                if user_choice in people:
+                    new_code = input("Enter new person code: ")
+                    new_name = input("Enter new person name: ")
+                    new_national_code = int(input("Enter new person model: "))
+                    new_age = int(input("Enter new person age: "))
+                    if new_age >= 18 :
+                         person_age = person_aGe
+                    else:
+                        print("you are too young")
+
+        #show people
+        case "8":
+            if people:
+                for person in people:
+                    print("its name:", people[1], "its code :", people[0])
+            else:
+                print("no person yet")
+
+        #people
+
+        case "9":
+        #display people
+         for person in people:
+             print("person:", person[1], "its code :", person[0])
+         while True:
+            user_choice = input("enter the person code you want : ")
+            if user_choice in people:
+                break
+            else:
+                print("try again. the correct person code that you want :")
+                diffrent_product = 0
+         #display products
+         for user_ned in user_need:
+             print("person:", user_ned[1], "its code :", user_ned[0] , "the model is :" , user_ned[2] , "the count is :" , user_ned[3] , "the price is :" , user_ned[4])
+
+            while True:
+                 user_choice = input("enter the product code you want : ")
+                 if user_choice in user_need:
+
+                    print("anything else?")
+                 #من واقعا دیگه اینجا سر درد گرفتم
+                 else :
+                    print("try again. the correct person code that you want :")
+
+
+             #ask the amount
+                 while True:
+                     print("how many of this product you want?")
+                     amount =int(input())
+                     if amount <= user_need[3] :
+                         print("alright")
+                     else:
+                         print("we dont have")
+                     break
+                 new_count = user_need[3] - amount
+                 cart.append(user_need)
+                 print(cart)
+
+
+
+
+        case "10":
+            exit()
+
+
